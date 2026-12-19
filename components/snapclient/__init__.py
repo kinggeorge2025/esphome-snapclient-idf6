@@ -26,7 +26,7 @@ SNAPCLIENT_GIT_VERSION = "1adc5245012160c3c4eb312c962c7dc18b17231e"
 
 # IDF 6 port: lightsnapcast is patched and served from this repo.
 # Set this to YOUR fork of esphome-snapclient-idf6.
-SNAPCLIENT_IDF6_REPO = "https://github.com/YOUR_GITHUB_USER/esphome-snapclient-idf6.git"
+SNAPCLIENT_IDF6_REPO = "https://github.com/kinggeorge2025/esphome-snapclient-idf6.git"
 SNAPCLIENT_IDF6_REF = "main"
 
 snapclient_ns = cg.esphome_ns.namespace("snapclient")
