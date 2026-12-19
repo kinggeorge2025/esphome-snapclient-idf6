@@ -93,9 +93,9 @@ async def to_code(config):
     )
     add_idf_component(
         name="dsp_processor",
-        ref=SNAPCLIENT_GIT_VERSION,
-        repo="https://github.com/CarlosDerSeher/snapclient.git",
-        path="components/dsp_processor",
+        ref=SNAPCLIENT_IDF6_REF,
+        repo=SNAPCLIENT_IDF6_REPO,
+        path="idf_components/dsp_processor",
     )
     if CONF_WEBSERVER_PORT in config:
         cg.add_build_flag(f"-DCONFIG_WEB_PORT={config[CONF_WEBSERVER_PORT]}")

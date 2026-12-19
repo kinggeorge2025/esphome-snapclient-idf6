@@ -19,14 +19,21 @@ All changes are version-guarded and still build on IDF 5.x.
 
 | `player.c`: DMA frame count 112 instead of 100 on cache-line-aligned chips (P4) | IDF rounds each I2S DMA buffer up to a cache line (100 -> 112 frames on P4), which the sync math doesn't know about: constant ~5.3 ms offset and a hard resync every ~2.4 s |
 
+
+## idf_components/dsp_processor (patched copy)
+| Change | Why |
+|---|---|
+| Stereo volume: convert float to signed int before packing | casting a negative float straight to `uint32_t` is undefined; on RISC-V (ESP32-P4) it saturates to 0, half-wave-rectifying the audio (heavy distortion at any volume < 100%) |
+| EQ/filter flows: mask `valint` to 16 bits before combining | sign extension of negative samples corrupted the other channel |
+
 ## components/snapclient
 | Change | Why |
 |---|---|
-| `lightsnapcast` pulled from this repo (`SNAPCLIENT_IDF6_REPO`) | uses the patched copy above |
+| `lightsnapcast` and `dsp_processor` pulled from this repo (`SNAPCLIENT_IDF6_REPO`) | uses the patched copies above |
 | `decoder.cpp`: add `snap_esphome_log()` used by player.c log forwarding | see above |
 | `hostname` no longer defaults to `0` | current ESPHome validates defaults; `0` fails `cv.domain`. Omit `hostname` to use mDNS |
 
-libbuffer, libmedian, opus, flac, dsp_processor, ui_http_server are still pulled unchanged from upstream at the pinned commit.
+libbuffer, libmedian, opus, flac, ui_http_server are still pulled unchanged from upstream at the pinned commit.
 
 ## Verified
 - Every IDF API used by lightsnapcast / dsp_processor / ui_http_server / the ESPHome glue checked against ESP-IDF v6.1.1 headers and the 6.0/6.1 migration guides
