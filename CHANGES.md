@@ -11,6 +11,7 @@ Base:
 | `CMakeLists.txt`: require `esp_driver_i2s`, `esp_driver_gptimer` instead of `driver` on IDF >= 6 | IDF 6 `driver` no longer re-exports these |
 | `include/player.h`: `typedef int i2s_port_t` on IDF >= 6 | IDF 6 removed the `i2s_port_t` enum |
 | `player.c`: fallback `#define MALLOC_CAP_EXEC 0` if undefined | IDF 6 leaves it undefined when memory protection is on (default on S3) |
+| `player.c`: use APLL as I2S clock source on chips that have one (P4, ESP32), even in sample-insertion mode | `I2S_CLK_SRC_DEFAULT` on the P4 is the 40 MHz XTAL (or PLL_F160M on rev3), which can't divide cleanly to 12.288 MHz MCLK, causing drift and hard resyncs every ~2.4 s |
 
 All changes are version-guarded and still build on IDF 5.x.
 
