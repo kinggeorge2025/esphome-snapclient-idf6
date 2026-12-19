@@ -252,7 +252,7 @@ static esp_err_t player_setup_i2s(snapcastSetting_t *setting) {
 
   i2s_std_clk_config_t i2s_clkcfg = {
       .sample_rate_hz = sr,
-#if USE_SAMPLE_INSERTION
+#if USE_SAMPLE_INSERTION && !SOC_I2S_SUPPORTS_APLL
       .clk_src = I2S_CLK_SRC_DEFAULT,
 #else
       .clk_src = I2S_CLK_SRC_APLL,
