@@ -37,6 +37,25 @@
 #include "player.h"
 #include "snapcast.h"
 
+// Forward this file's E/W/I log lines to the ESPHome logger (defined in the
+// ESPHome snapclient component, decoder.cpp) so they appear in the wireless
+// log. Never used from ISR context.
+#include <stdio.h>
+#include "esp_log.h"
+extern void snap_esphome_log(int level, const char *msg);
+#define SNAP_FWD_LOG(lvl, fmt, ...)                           \
+  do {                                                        \
+    char _snap_buf[224];                                      \
+    snprintf(_snap_buf, sizeof(_snap_buf), fmt, ##__VA_ARGS__); \
+    snap_esphome_log(lvl, _snap_buf);                         \
+  } while (0)
+#undef ESP_LOGE
+#undef ESP_LOGW
+#undef ESP_LOGI
+#define ESP_LOGE(tag, fmt, ...) do { (void)(tag); SNAP_FWD_LOG(1, fmt, ##__VA_ARGS__); } while (0)
+#define ESP_LOGW(tag, fmt, ...) do { (void)(tag); SNAP_FWD_LOG(2, fmt, ##__VA_ARGS__); } while (0)
+#define ESP_LOGI(tag, fmt, ...) do { (void)(tag); SNAP_FWD_LOG(3, fmt, ##__VA_ARGS__); } while (0)
+
 #define USE_SAMPLE_INSERTION CONFIG_USE_SAMPLE_INSERTION
 
 #define SYNC_TASK_PRIORITY (configMAX_PRIORITIES - 1)
@@ -1728,7 +1747,7 @@ static void player_task(void *pvParameters) {
       usec = usec % 1000;
 
       if (pcmChkQHdl != NULL) {
-        ESP_LOGV(TAG,
+        ESP_LOGW(TAG,
                  "Couldn't get PCM chunk, recv: messages waiting %d, "
                  "diff2Server: %llds, %lld.%lldms",
                  uxQueueMessagesWaiting(pcmChkQHdl), sec, msec, usec);
