@@ -1,0 +1,28 @@
+esphome:
+  name: esp32-s3-shed-snapcast
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: esp-idf
+psram:
+  mode: octal
+wifi:
+  ssid: test
+  password: testtest
+logger:
+api:
+external_components:
+  - source:
+      type: git
+      url: https://github.com/YOUR_GITHUB_USER/esphome-snapclient-idf6
+      ref: main
+    components: [ snapclient ]
+    refresh: 0s
+i2s_audio:
+  - id: i2s_out
+    i2s_lrclk_pin: GPIO41
+    i2s_bclk_pin: GPIO47
+snapclient:
+  i2s_audio_id: i2s_out
+  i2s_dout_pin: GPIO42
+  # hostname: 192.168.1.10   # omit to find the server via mDNS

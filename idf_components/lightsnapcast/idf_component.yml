@@ -1,0 +1,7 @@
+description: lightsnapcast (CarlosDerSeher/snapclient) patched for ESP-IDF 6.x
+dependencies:
+  espressif/cjson:
+    version: "^1.7.19"
+    require: private
+    rules:
+      - if: "idf_version >=6.0"
