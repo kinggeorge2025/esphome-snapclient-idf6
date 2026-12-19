@@ -457,7 +457,17 @@ void http_get_task(void *pvParameters) {
   mdns_init();
 #endif
 
+  bool firstConnect = true;
   while (1) {
+    // Back off before every reconnect attempt. Without this, a refused or
+    // failed connection (server restarting, stream gone, network down)
+    // spins this task in a tight connect/fail loop, starving the idle task
+    // and tripping the task watchdog.
+    if (!firstConnect) {
+      vTaskDelay(pdMS_TO_TICKS(1000));
+    }
+    firstConnect = false;
+
     // do some house keeping
     {
       received_header = false;

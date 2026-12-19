@@ -31,6 +31,8 @@ All changes are version-guarded and still build on IDF 5.x.
 |---|---|
 | `lightsnapcast` and `dsp_processor` pulled from this repo (`SNAPCLIENT_IDF6_REPO`) | uses the patched copies above |
 | `decoder.cpp`: add `snap_esphome_log()` used by player.c log forwarding | see above |
+| `snapclient.cpp/.h`: suspend the Snapcast network task in `on_shutdown()` | avoids a task-watchdog crash in lwIP when the network is torn down for an OTA reboot |
+| `decoder.cpp`: 1 s back-off before each reconnect attempt | a failed/refused connection looped with no delay, starving the idle task (task watchdog crash in the reconnect path) |
 | `hostname` no longer defaults to `0` | current ESPHome validates defaults; `0` fails `cv.domain`. Omit `hostname` to use mDNS |
 
 libbuffer, libmedian, opus, flac, ui_http_server are still pulled unchanged from upstream at the pinned commit.
