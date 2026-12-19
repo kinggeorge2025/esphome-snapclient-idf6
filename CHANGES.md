@@ -15,7 +15,7 @@ Base:
 
 All changes are version-guarded and still build on IDF 5.x.
 
-| `player.c`: E/W/I log lines forwarded to the ESPHome logger (tag `snapclient.player`); "Couldn't get PCM chunk" raised from VERBOSE to WARN | player diagnostics (RESYNCING HARD, initial sync age, I2S setup) now visible in the wireless log |
+| `player.c`: E/W/I log lines forwarded to the ESPHome logger (tag `snapclient.player`) | player diagnostics (RESYNCING HARD, initial sync age, I2S setup) visible in the wireless log |
 
 | `player.c`: DMA frame count 112 instead of 100 on cache-line-aligned chips (P4) | IDF rounds each I2S DMA buffer up to a cache line (100 -> 112 frames on P4), which the sync math doesn't know about: constant ~5.3 ms offset and a hard resync every ~2.4 s |
 
