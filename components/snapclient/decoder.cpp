@@ -387,6 +387,25 @@ extern "C" void audio_set_mute(bool mute) {
 }
 
 /**
+ * Forward lightsnapcast (player.c) log lines into the ESPHome logger so they
+ * show up in the normal wireless log view. Called from C.
+ */
+extern "C" void snap_esphome_log(int level, const char *msg) {
+  static const char *const PTAG = "snapclient.player";
+  switch (level) {
+    case 1:
+      ESP_LOGE(PTAG, "%s", msg);
+      break;
+    case 2:
+      ESP_LOGW(PTAG, "%s", msg);
+      break;
+    default:
+      ESP_LOGI(PTAG, "%s", msg);
+      break;
+  }
+}
+
+/**
  *
  */
 void audio_set_volume(int volume) {
