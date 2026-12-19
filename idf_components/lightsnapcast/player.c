@@ -192,14 +192,14 @@ static esp_err_t player_setup_i2s(snapcastSetting_t *setting) {
   // works for all decoders. We set it to 100 so
   // there will be free space for sample stuffing in each round
 #if SOC_CACHE_INTERNAL_MEM_VIA_L1CACHE
-  // ESP32-P4 (and other cached-SRAM chips): the I2S driver silently rounds
-  // each DMA buffer up to a cache-line multiple (100 frames * 4 B = 400 B ->
-  // 448 B = 112 frames). The sync math below assumes exactly
-  // i2sDmaBufMaxLen frames per descriptor, so 22 * 12 extra frames (~5.5 ms
-  // at 48 kHz) show up as a constant offset and trigger a hard resync every
-  // ~2.4 s. 96 frames is cache-line aligned for 16- and 32-bit stereo with
-  // both 64 B and 128 B lines, and still leaves room for sample stuffing.
-  i2sDmaBufMaxLen = 96;
+  // ESP32-P4: the I2S driver rounds each DMA buffer up to a cache-line
+  // multiple (64 B on P4), so 100 frames * 4 B = 400 B silently becomes
+  // 448 B = 112 frames. The sync math assumes exactly i2sDmaBufMaxLen frames
+  // per descriptor, so use 112 directly to keep it matching the hardware.
+  // Don't use a value that divides the chunk size (e.g. 96 for 1152-frame
+  // FLAC chunks): the sample-insertion step only runs on a partial last
+  // write of a chunk, so it would never fire.
+  i2sDmaBufMaxLen = 112;
 #else
   i2sDmaBufMaxLen = 100;
 #endif
