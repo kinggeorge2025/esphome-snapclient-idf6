@@ -1715,20 +1715,6 @@ static void player_task(void *pvParameters) {
           }
 #endif
 
-          // Diagnostic: show how sync evolves within each cycle
-          {
-            static uint32_t diagCnt = 0;
-            if ((++diagCnt % 12) == 0) {
-              ESP_LOGI(TAG,
-                       "sync: age %lldus, short %lldus, mini %lldus, q %d, "
-                       "inserted %lld, full %d",
-                       age, shortMedian, miniMedian,
-                       uxQueueMessagesWaiting(pcmChkQHdl),
-                       insertedSamplesCounter,
-                       MEDIANFILTER_isFull(&shortMedianFilter, 0));
-            }
-          }
-
           //        ESP_LOGI(TAG, "%d, %lldus, %lldus, %lldus, q:%d, %lld,
           //        %llu", dir, age,
           //                 shortMedian, miniMedian,
@@ -1772,7 +1758,7 @@ static void player_task(void *pvParameters) {
       usec = usec % 1000;
 
       if (pcmChkQHdl != NULL) {
-        ESP_LOGW(TAG,
+        ESP_LOGV(TAG,
                  "Couldn't get PCM chunk, recv: messages waiting %d, "
                  "diff2Server: %llds, %lld.%lldms",
                  uxQueueMessagesWaiting(pcmChkQHdl), sec, msec, usec);
