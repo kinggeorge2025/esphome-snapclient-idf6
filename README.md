@@ -7,7 +7,7 @@ See CHANGES.md for exactly what was changed and why.
 external_components:
   - source:
       type: git
-      url: https://github.com/YOUR_GITHUB_USER/esphome-snapclient-idf6
+      url: https://github.com/kinggeorge2025/esphome-snapclient-idf6
       ref: main
     components: [ snapclient ]
     refresh: 0s
