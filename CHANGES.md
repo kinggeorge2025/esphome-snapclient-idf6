@@ -15,10 +15,13 @@ Base:
 
 All changes are version-guarded and still build on IDF 5.x.
 
+| `player.c`: E/W/I log lines forwarded to the ESPHome logger (tag `snapclient.player`); "Couldn't get PCM chunk" raised from VERBOSE to WARN | player diagnostics (RESYNCING HARD, initial sync age, I2S setup) now visible in the wireless log |
+
 ## components/snapclient
 | Change | Why |
 |---|---|
 | `lightsnapcast` pulled from this repo (`SNAPCLIENT_IDF6_REPO`) | uses the patched copy above |
+| `decoder.cpp`: add `snap_esphome_log()` used by player.c log forwarding | see above |
 | `hostname` no longer defaults to `0` | current ESPHome validates defaults; `0` fails `cv.domain`. Omit `hostname` to use mDNS |
 
 libbuffer, libmedian, opus, flac, dsp_processor, ui_http_server are still pulled unchanged from upstream at the pinned commit.
