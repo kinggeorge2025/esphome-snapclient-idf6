@@ -429,7 +429,10 @@ int init_player(i2s_std_gpio_config_t pin_config0_, i2s_port_t i2sNum_) {
   if (playerTaskHandle == NULL) {
     ESP_LOGI(TAG, "Start player_task");
 
-    xTaskCreatePinnedToCore(player_task, "player", 2048 + 512, NULL,
+    // Stack raised from 2.5 KB: this task's log lines now go through
+    // snprintf + the ESPHome logger, which overflowed 2.5 KB and corrupted
+    // the heap (task-watchdog crashes hung inside malloc).
+    xTaskCreatePinnedToCore(player_task, "player", 6 * 1024, NULL,
                             SYNC_TASK_PRIORITY, &playerTaskHandle,
                             SYNC_TASK_CORE_ID);
   }

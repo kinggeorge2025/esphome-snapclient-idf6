@@ -20,6 +20,8 @@ All changes are version-guarded and still build on IDF 5.x.
 | `player.c`: DMA frame count 112 instead of 100 on cache-line-aligned chips (P4) | IDF rounds each I2S DMA buffer up to a cache line (100 -> 112 frames on P4), which the sync math doesn't know about: constant ~5.3 ms offset and a hard resync every ~2.4 s |
 
 
+| `player.c`: player task stack 2.5 KB -> 6 KB | needed for the ESPHome log forwarding; 2.5 KB overflowed and corrupted the heap |
+
 ## idf_components/dsp_processor (patched copy)
 | Change | Why |
 |---|---|
